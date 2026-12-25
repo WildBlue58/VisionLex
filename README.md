@@ -9,6 +9,7 @@
 上传一张照片，让 AI 从画面里挑出一个入门的英文词。读一句例句，听一遍发音，再把这一刻收进自己的学习手账。
 
 <p>
+  <a href="https://vision-lex.vercel.app/"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="在线体验 VisionLex" /></a>
   <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 7" />
   <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 6" />
@@ -51,7 +52,7 @@ VisionLex 是一本会认照片的英语手账。它把一次学习压缩成三�
         <li><b>移动端重排而非缩小</b>：统计、步骤、历史与生词本依次落入单列，320 px 仍可操作。</li>
         <li><b>暖纸、深海军蓝与相机黄</b>：分别承担阅读、专注和当前动作，不再使用蓝粉渐变。</li>
       </ul>
-      <p>公开仓库不内置在线密钥。克隆后可以直接体验示例、布局与本地手账；真实识图与语音按需接入，步骤见<a href="#接入识图与语音">快速开始</a>。</p>
+      <p>可以直接打开<a href="https://vision-lex.vercel.app/">在线体验</a>使用内置示例胶卷与本地手账，克隆到本地同样可以离线体验示例。公开仓库不内置在线密钥，真实识图与语音按部署环境按需配置，步骤见<a href="#接入识图与语音">快速开始</a>。</p>
     </td>
   </tr>
 </table>
@@ -77,7 +78,10 @@ VisionLex 是一本会认照片的英语手账。它把一次学习压缩成三�
 
 ## 30 秒演示
 
-1. **打开取景器**：运行本地预览并打开 `http://127.0.0.1:5179`，在“内置示例胶卷”里点选任意一张照片。
+> **在线体验**：[https://vision-lex.vercel.app/](https://vision-lex.vercel.app/)  
+> 可以直接体验内置示例胶卷、主动回忆、本地手账与 JSON 备份；无需安装，也无需 API Key。
+
+1. **打开取景器**：直接访问 [在线体验](https://vision-lex.vercel.app/)，或本地运行后打开 `http://127.0.0.1:5179`，在“内置示例胶卷”里点选任意一张照片。
 2. **先想再揭晓**：在单词便笺里点击“遮住例句，先试着自己说”，回忆后揭晓原句；这里不消耗任何网络额度。
 3. **收进手账**：收藏这个词，再打开学习手账或生词本，观察今日新词、累计学习与收藏数同步变化。
 4. **带走自己的记录**：导出 JSON 备份，刷新或换一个浏览器后再恢复，已学内容和收藏会一起回来。
@@ -118,6 +122,8 @@ VisionLex 是一本会认照片的英语手账。它把一次学习压缩成三�
 没有 API 密钥也能完整体验第 3 步：点选任一示例胶卷，生成一张明确标注“示例便笺”的真实学习记录。示例不会被伪装成 AI 返回。
 
 ## 快速开始
+
+不想在本地运行，可以直接打开 [在线体验](https://vision-lex.vercel.app/)。
 
 环境要求：Node.js 20 或更高版本，npm 10 或更高版本。
 
