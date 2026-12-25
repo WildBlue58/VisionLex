@@ -58,6 +58,8 @@ export function useAIAnalysis(): UseAIAnalysisResult {
               ],
             },
           ],
+          response_format: { type: "json_object" },
+          thinking: { type: "disabled" },
           stream: false,
         }),
         signal: controller.signal,
@@ -78,7 +80,12 @@ export function useAIAnalysis(): UseAIAnalysisResult {
 
       let parsedData: Partial<AnalysisResult>;
       try {
-        parsedData = JSON.parse(content) as Partial<AnalysisResult>;
+        const normalizedContent = content
+          .trim()
+          .replace(/^```(?:json)?\s*/i, "")
+          .replace(/\s*```$/, "")
+          .trim();
+        parsedData = JSON.parse(normalizedContent) as Partial<AnalysisResult>;
       } catch (parseError) {
         console.error("JSON 解析错误:", parseError);
         throw new Error(ERROR_MESSAGES.JSON_PARSE_ERROR);
