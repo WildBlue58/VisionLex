@@ -1,6 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -20,9 +23,10 @@ export default defineConfig({
 
   // 开发服务器配置
   server: {
-    host: true,
-    port: 5173,
-    open: true,
+    host: "127.0.0.1",
+    port: 5179,
+    strictPort: true,
+    open: false,
     proxy: {
       "/tts": {
         target: "https://openspeech.bytedance.com",
@@ -50,7 +54,9 @@ export default defineConfig({
 
   // 预览配置
   preview: {
-    port: 4173,
-    open: true,
+    host: "127.0.0.1",
+    port: 5179,
+    strictPort: true,
+    open: false,
   },
 });

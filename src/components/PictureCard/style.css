@@ -1,248 +1,381 @@
-.picture-card {
+.viewfinder {
   position: relative;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-radius: var(--radius-2xl);
-  padding: var(--spacing-xl);
-  margin: var(--spacing-xl) auto;
-  max-width: 400px;
-  width: 100%;
-  box-shadow: var(--shadow-gradient-lg);
-  border: 2px solid;
-  border-image: linear-gradient(
-      135deg,
-      rgba(59, 130, 246, 0.3) 0%,
-      rgba(236, 72, 153, 0.3) 100%
-    )
-    1;
-  transition: all var(--transition-base);
+  padding: 13px 14px 16px;
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 24px 42px -30px rgba(19, 45, 64, 0.5), 0 4px 8px -3px rgba(19, 45, 64, 0.12);
+  transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
-.picture-card:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: var(--shadow-gradient-xl);
-  border-image: linear-gradient(
-      135deg,
-      rgba(59, 130, 246, 0.5) 0%,
-      rgba(236, 72, 153, 0.5) 100%
-    )
-    1;
+.viewfinder--dragging {
+  border-color: var(--camera-yellow-deep);
+  box-shadow: 0 0 0 4px rgba(244, 200, 79, 0.42), 0 24px 42px -30px rgba(19, 45, 64, 0.5);
 }
 
-.picture-card--dragging {
-  border-image: linear-gradient(
-      135deg,
-      rgba(59, 130, 246, 0.8) 0%,
-      rgba(236, 72, 153, 0.8) 100%
-    )
-    1;
-  background: var(--gradient-card);
-  transform: scale(1.03);
-  box-shadow: var(--shadow-gradient-xl);
-}
-
-.picture-card--loading {
-  min-height: 300px;
+.viewfinder__bar {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 39px;
+  padding: 0 4px 10px;
+  color: var(--ink);
 }
 
-.picture-card__input {
-  display: none;
+.viewfinder__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  font-size: 0.8125rem;
+  font-weight: 750;
+  letter-spacing: 0.03em;
 }
 
-.picture-card__upload-area {
-  display: block;
-  width: 100%;
-  cursor: pointer;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--color-bg-secondary);
-  transition: all var(--transition-base);
-  position: relative;
-  min-height: 300px;
+.viewfinder__label > .icon {
+  color: var(--rust);
 }
 
-.picture-card__upload-area:hover {
-  background: var(--color-bg-tertiary);
+.viewfinder__frame-no {
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
 }
 
-.picture-card__upload-area:hover .picture-card__upload-hint {
-  transform: translate(-50%, -50%) scale(1.05);
-  box-shadow: var(--shadow-xl);
+.viewfinder__meta {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
 }
 
-.picture-card__image {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  aspect-ratio: 1;
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-secondary);
-}
-
-/* 图片加载失败时的样式 */
-.picture-card__image[src=""],
-.picture-card__image:not([src]) {
-  opacity: 0.5;
-}
-
-.picture-card__upload-hint {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  color: var(--color-text-secondary);
-  pointer-events: none;
-  z-index: 2;
-  /* 添加背景和阴影，确保文字清晰可见 */
-  background: rgba(255, 255, 255, 0.95);
-  padding: var(--spacing-lg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-gradient);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  transition: all var(--transition-base);
-}
-
-.picture-card__upload-icon {
-  font-size: 3rem;
-  margin-bottom: var(--spacing-sm);
-  display: block;
-}
-
-.picture-card__upload-hint p {
-  font-size: var(--font-size-base);
-  margin: 0;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-weight: var(--font-weight-semibold);
-}
-
-.picture-card__content {
-  margin-top: var(--spacing-lg);
-  text-align: center;
-}
-
-.picture-card__word {
-  font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-bold);
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  margin: 0 0 var(--spacing-md) 0;
-  text-transform: capitalize;
-  letter-spacing: -0.02em;
-}
-
-.picture-card__play-button {
+.viewfinder__change {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-xs);
-  padding: var(--spacing-sm);
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid;
-  border-image: var(--gradient-primary) 1;
-  border-radius: var(--radius-full);
-  cursor: pointer;
-  transition: all var(--transition-base);
+  gap: 6px;
+  min-block-size: 36px;
+  padding: 4px 10px;
+  margin-block: -4px;
+  color: var(--ink);
+  background: var(--paper-deep);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.viewfinder__change:hover {
+  background: var(--camera-yellow);
+}
+
+.viewfinder__change:active {
+  transform: translateY(1px);
+}
+
+.viewfinder__stage {
   position: relative;
-  box-shadow: var(--shadow-sm);
+  isolation: isolate;
+  display: grid;
+  overflow: hidden;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--ink);
+  border-radius: 9px;
+  color: var(--on-dark);
 }
 
-.picture-card__play-button:hover:not(:disabled) {
-  background: var(--gradient-button);
-  border-image: none;
-  border-color: transparent;
-  transform: scale(1.15);
-  box-shadow: var(--shadow-gradient);
-}
-
-.picture-card__play-button:active:not(:disabled) {
-  transform: scale(1.05);
-}
-
-.picture-card__play-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  border-image: none;
-  border-color: var(--color-border);
-}
-
-.picture-card__play-button--playing {
-  background: var(--gradient-button);
-  border-image: none;
-  border-color: transparent;
-  animation: pulse 1.5s ease-in-out infinite;
-  box-shadow: var(--shadow-gradient);
-}
-
-.picture-card__play-button--playing:hover:not(:disabled) {
-  background: var(--gradient-button-hover);
-  box-shadow: var(--shadow-gradient-lg);
-}
-
-.picture-card__play-icon {
-  width: 24px;
-  height: 24px;
-  /* SVG 图标已经是正确颜色，不需要滤镜 */
-}
-
-.picture-card__playing-indicator {
+.viewfinder__grid {
   position: absolute;
-  right: -8px;
-  top: -8px;
-  font-size: var(--font-size-xs);
-  color: var(--color-accent);
-  animation: bounce 1s ease-in-out infinite;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
-.picture-card__loading {
-  min-height: 300px;
+.viewfinder__grid span {
+  position: absolute;
+  background: rgba(255, 245, 223, 0.095);
+}
+
+.viewfinder__grid span:nth-child(1),
+.viewfinder__grid span:nth-child(2) {
+  inset-block: 0;
+  inline-size: 1px;
+}
+
+.viewfinder__grid span:nth-child(1) {
+  inset-inline-start: 33.333%;
+}
+
+.viewfinder__grid span:nth-child(2) {
+  inset-inline-start: 66.666%;
+}
+
+.viewfinder__grid span:nth-child(3),
+.viewfinder__grid span:nth-child(4) {
+  inset-inline: 0;
+  block-size: 1px;
+}
+
+.viewfinder__grid span:nth-child(3) {
+  inset-block-start: 33.333%;
+}
+
+.viewfinder__grid span:nth-child(4) {
+  inset-block-start: 66.666%;
+}
+
+.viewfinder__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.viewfinder__empty {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  align-self: center;
+  padding: 22px 24px;
+  text-align: center;
 }
 
-@media (max-width: 640px) {
-  .picture-card {
-    margin: var(--spacing-md) auto;
-    padding: var(--spacing-lg);
-    border-width: 1.5px;
-  }
+.viewfinder__camera {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 58px;
+  block-size: 58px;
+  margin-block-end: 12px;
+  color: var(--ink);
+  background: var(--camera-yellow);
+  border-radius: 50%;
+  box-shadow: 0 4px 0 rgba(7, 22, 34, 0.34);
+}
 
-  .picture-card__word {
-    font-size: var(--font-size-2xl);
-  }
+.viewfinder__title {
+  color: var(--paper-light);
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+}
 
-  .picture-card__play-button {
-    padding: var(--spacing-md);
-    min-width: 44px;
-    min-height: 44px;
-  }
+.viewfinder__hint {
+  margin-block-start: 5px;
+  color: var(--on-dark-muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
 
-  .picture-card__upload-hint {
-    padding: var(--spacing-md);
-    font-size: var(--font-size-sm);
+.viewfinder__choose {
+  min-block-size: 46px;
+  margin-block-start: 17px;
+  padding-inline: 24px;
+}
+
+.viewfinder__formats {
+  margin-block-start: 12px;
+  color: var(--on-dark-muted);
+  font-size: 0.6875rem;
+  font-weight: 550;
+  letter-spacing: 0.035em;
+}
+
+.viewfinder__formats span {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid rgba(255, 245, 223, 0.26);
+}
+
+.viewfinder__focus-marks {
+  position: absolute;
+  inset: 13px;
+  z-index: 2;
+  pointer-events: none;
+  animation: viewfinder-settle 440ms var(--ease-out) both;
+}
+
+.viewfinder__focus-marks span {
+  position: absolute;
+  inline-size: 26px;
+  block-size: 26px;
+  border: 0 solid var(--camera-yellow);
+}
+
+.viewfinder__focus-marks span:nth-child(1) {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-block-start-width: 2px;
+  border-inline-start-width: 2px;
+  border-start-start-radius: 3px;
+}
+
+.viewfinder__focus-marks span:nth-child(2) {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  border-block-start-width: 2px;
+  border-inline-end-width: 2px;
+  border-start-end-radius: 3px;
+}
+
+.viewfinder__focus-marks span:nth-child(3) {
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border-block-end-width: 2px;
+  border-inline-start-width: 2px;
+  border-end-start-radius: 3px;
+}
+
+.viewfinder__focus-marks span:nth-child(4) {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border-block-end-width: 2px;
+  border-inline-end-width: 2px;
+  border-end-end-radius: 3px;
+}
+
+.viewfinder__stage--photo .viewfinder__focus-marks {
+  filter: drop-shadow(0 1px 2px rgba(8, 24, 36, 0.55));
+}
+
+.viewfinder__loading,
+.viewfinder__drop {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  background: rgba(13, 36, 53, 0.88);
+  color: var(--on-dark);
+  text-align: center;
+}
+
+.viewfinder__cancel {
+  min-block-size: 40px;
+  padding: 7px 17px;
+  color: var(--on-dark);
+  border: 1px solid rgba(255, 245, 223, 0.56);
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+}
+
+.viewfinder__cancel:hover {
+  color: var(--ink);
+  background: var(--on-dark);
+}
+
+.viewfinder__drop {
+  background: rgba(13, 36, 53, 0.94);
+  color: var(--camera-yellow);
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+@keyframes viewfinder-settle {
+  from {
+    opacity: 0.4;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
-@media (min-width: 1024px) {
-  .picture-card {
-    max-width: 450px;
+@media (max-width: 720px) {
+  .viewfinder {
+    padding: 9px 10px 11px;
+    border-radius: 14px;
   }
 
-  .picture-card:hover {
-    transform: translateY(-8px) scale(1.02);
+  .viewfinder__bar {
+    min-block-size: 38px;
+    padding: 0 2px 7px;
+  }
+
+  .viewfinder__label {
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+
+  .viewfinder__frame-no {
+    font-size: 0.625rem;
+  }
+
+  .viewfinder__meta {
+    font-size: 0.6875rem;
+  }
+
+  .viewfinder__change {
+    min-block-size: 36px;
+    font-size: 0.75rem;
+  }
+
+  .viewfinder__stage {
+    aspect-ratio: 4 / 3;
+  }
+
+  .viewfinder__empty {
+    padding: 15px 18px;
+  }
+
+  .viewfinder__camera {
+    inline-size: 50px;
+    block-size: 50px;
+    margin-block-end: 9px;
+  }
+
+  .viewfinder__title {
+    font-size: 1.25rem;
+  }
+
+  .viewfinder__hint {
+    margin-block-start: 3px;
+    font-size: 0.8125rem;
+  }
+
+  .viewfinder__choose {
+    min-block-size: 46px;
+    margin-block-start: 13px;
+    padding-inline: 20px;
+    font-size: 0.875rem;
+  }
+
+  .viewfinder__formats {
+    margin-block-start: 10px;
+    font-size: 0.625rem;
+  }
+
+  .viewfinder__focus-marks {
+    inset: 10px;
+  }
+
+  .viewfinder__focus-marks span {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewfinder__focus-marks {
+    animation: none;
   }
 }
