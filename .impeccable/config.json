@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/components/PictureCard/style.css"
+        ],
+        "createdAt": "2026-12-25T15:00:03.709Z",
+        "reason": "拍摄手账方向：四处2px边是26px相机对焦角标的相邻描边，不是卡片侧边装饰条"
+      },
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "files": [
+          "src/index.css"
+        ],
+        "createdAt": "2026-12-25T15:00:04.217Z",
+        "reason": "摄影手账刻意选用Fraunces作为英文目标词与例句的编辑衬线，与中文宋体及Caveat手写旁注形成材质对比"
+      }
+    ]
+  }
+}
