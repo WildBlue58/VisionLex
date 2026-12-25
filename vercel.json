@@ -6,6 +6,10 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/tts/:path*",
+      "destination": "https://openspeech.bytedance.com/:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
