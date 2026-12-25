@@ -8,9 +8,15 @@
 
 上传一张照片，让 AI 从画面里挑出一个入门的英文词。读一句例句，听一遍发音，再把这一刻收进自己的学习手账。
 
-[React 19](https://react.dev/) · [TypeScript 7](https://www.typescriptlang.org/) · [Vite 6](https://vite.dev/) · 响应式 · 本地优先
+<p>
+  <img src="https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 7" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 6" />
+  <img src="https://img.shields.io/badge/Responsive-320px+-132D40?style=flat-square" alt="响应式布局" />
+  <img src="https://img.shields.io/badge/Local_first-132D40?style=flat-square" alt="本地优先" />
+</p>
 
-[功能](#能做什么) · [设计](#摄影手账的设计语言) · [快速开始](#快速开始) · [架构](#架构一览) · [调研](#github-同类项目调研) · [限制](#已知限制)
+[产品实景](#产品实景) · [30 秒演示](#30-秒演示) · [功能](#能做什么) · [设计](#摄影手账的设计语言) · [快速开始](#快速开始) · [架构](#架构一览) · [调研](#github-同类项目调研) · [限制](#已知限制)
 
 </div>
 
@@ -21,6 +27,36 @@
 VisionLex 是一本会认照片的英语手账。它把一次学习压缩成三步：**留一张影 → 捉到一个词 → 收进手账**。
 
 没有账号、课程目录或每日打卡压力。打开页面，上传眼前的照片，或者直接翻一张内置示例胶卷，就可以开始。
+
+## 产品实景
+
+以下画面均来自本地真实运行态，使用内置示例胶卷即可复现，不需要任何 API Key。
+
+<p align="center">
+  <img src="https://github.com/WildBlue58/VisionLex/releases/download/readme-demo-media/VisionLex-desktop.png" alt="VisionLex 桌面端界面：中央取景器、单词便笺，以及右侧学习步骤、统计与手账入口" width="100%" />
+</p>
+
+<p align="center"><sub>桌面端 1440 × 1000：左边是取景器与单词便笺，右边是三步学习路径、学习统计与手账入口。</sub></p>
+
+<table>
+  <tr>
+    <td width="34%" valign="top" align="center">
+      <img src="https://github.com/WildBlue58/VisionLex/releases/download/readme-demo-media/VisionLex-mobile.png" alt="VisionLex 移动端全页界面" width="100%" />
+    </td>
+    <td width="66%" valign="top">
+      <h3>把桌面手账折成一条可读的学习路径</h3>
+      <ul>
+        <li><b>取景器先行</b>：上传框、对焦角标与摄影三分格只围绕照片出现。</li>
+        <li><b>便笺紧跟画面</b>：英文词、例句、主动回忆和解释按学习顺序展开。</li>
+        <li><b>移动端重排而非缩小</b>：统计、步骤、历史与生词本依次落入单列，320 px 仍可操作。</li>
+        <li><b>暖纸、深海军蓝与相机黄</b>：分别承担阅读、专注和当前动作，不再使用蓝粉渐变。</li>
+      </ul>
+      <p>公开仓库不内置在线密钥。克隆后可以直接体验示例、布局与本地手账；真实识图与语音按需接入，步骤见<a href="#接入识图与语音">快速开始</a>。</p>
+    </td>
+  </tr>
+</table>
+
+### 内置示例胶卷
 
 <table>
   <tr>
@@ -38,6 +74,15 @@ VisionLex 是一本会认照片的英语手账。它把一次学习压缩成三�
 </table>
 
 <p align="center"><sub>内置示例胶卷来自本地 WebP 图片与人工编写的入门例句，不调用在线识图服务。</sub></p>
+
+## 30 秒演示
+
+1. **打开取景器**：运行本地预览并打开 `http://127.0.0.1:5179`，在“内置示例胶卷”里点选任意一张照片。
+2. **先想再揭晓**：在单词便笺里点击“遮住例句，先试着自己说”，回忆后揭晓原句；这里不消耗任何网络额度。
+3. **收进手账**：收藏这个词，再打开学习手账或生词本，观察今日新词、累计学习与收藏数同步变化。
+4. **带走自己的记录**：导出 JSON 备份，刷新或换一个浏览器后再恢复，已学内容和收藏会一起回来。
+
+示例便笺会明确标注“示例”，不会伪装成 AI 返回。真实识图需要先按下文配置 Moonshot 密钥，语音同样按需配置。
 
 ## 能做什么
 
