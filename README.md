@@ -1,375 +1,184 @@
-# 🌟 图词 - AI 视觉词汇学习平台
-
 <div align="center">
 
-![图词 Logo](./public/vite.svg)
+<img src="./public/favicon.svg" width="76" height="76" alt="VisionLex 图词相机图标" />
 
-**图词（VisionLex）- 通过 AI 视觉识别技术，让英语学习变得简单有趣**
+# VisionLex · 图词
 
-[![React](https://img.shields.io/badge/React-19.1.0-61DAFB?logo=react)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.3.5-646CFF?logo=vite)](https://vitejs.dev/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+**把日常拍成一本英文手账。**
 
-[功能特性](#-功能特性) • [快速开始](#-快速开始) • [项目结构](#-项目结构) • [技术栈](#-技术栈)
+上传一张照片，让 AI 从画面里挑出一个入门的英文词。读一句例句，听一遍发音，再把这一刻收进自己的学习手账。
+
+[React 19](https://react.dev/) · [TypeScript 7](https://www.typescriptlang.org/) · [Vite 6](https://vite.dev/) · 响应式 · 本地优先
+
+[功能](#能做什么) · [设计](#摄影手账的设计语言) · [快速开始](#快速开始) · [架构](#架构一览) · [调研](#github-同类项目调研) · [限制](#已知限制)
 
 </div>
 
 ---
 
-## 📖 项目简介
+## 看见，就记住
 
-**图词**（VisionLex，视觉词汇）是一个基于 AI 视觉识别技术的英语单词学习平台。用户只需上传一张图片，AI 就能智能分析图片内容，识别出最能描述图片的英文单词（A1-A2 级别），并提供详细的解释、例句和语音朗读功能。
+VisionLex 是一本会认照片的英语手账。它把一次学习压缩成三步：**留一张影 → 捉到一个词 → 收进手账**。
 
-### ✨ 核心价值
+没有账号、课程目录或每日打卡压力。打开页面，上传眼前的照片，或者直接翻一张内置示例胶卷，就可以开始。
 
-- 🎯 **AI 驱动**：利用 Moonshot AI 强大的视觉理解能力
-- 📸 **视觉学习**：通过图片直观理解单词含义
-- 🔊 **语音朗读**：TTS 技术提供标准发音
-- 💾 **学习记录**：自动保存学习历史，支持收藏功能
-- 📱 **响应式设计**：完美适配桌面端和移动端
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="./public/samples/coffee.webp" alt="正在将牛奶倒进咖啡杯" /></td>
+    <td align="center" width="25%"><img src="./public/samples/lake.webp" alt="山谷松林与湖边木屋" /></td>
+    <td align="center" width="25%"><img src="./public/samples/cat.webp" alt="窗边抬头望着的长毛橘猫" /></td>
+    <td align="center" width="25%"><img src="./public/samples/bicycle.webp" alt="深色墙边的一辆自行车" /></td>
+  </tr>
+  <tr>
+    <td align="center"><code>coffee</code> · 清晨的咖啡</td>
+    <td align="center"><code>lake</code> · 山谷里的湖</td>
+    <td align="center"><code>cat</code> · 窗边的橘猫</td>
+    <td align="center"><code>bicycle</code> · 墙边的单车</td>
+  </tr>
+</table>
 
----
+<p align="center"><sub>内置示例胶卷来自本地 WebP 图片与人工编写的入门例句，不调用在线识图服务。</sub></p>
 
-## 🚀 功能特性
+## 能做什么
 
-### 核心功能
+| 能力 | 用户得到什么 |
+| --- | --- |
+| **取景器上传** | 点击、拖拽或更换照片；支持 JPG、JPEG、PNG、WebP、GIF，最大 10 MB。大图会先在浏览器压缩。 |
+| **AI 单词便笺** | 配置 Moonshot 视觉服务后，返回一个 A1–A2 英文词、例句、画面描述、分句解释与两个回答示例。 |
+| **语音朗读** | 配置语音服务后生成例句音频；播放与停止都有明确状态。没有语音配置时直接说明，不留一个无响应的喇叭。 |
+| **主动回忆** | 每个词都可以先“遮住例句，试着自己说”，再揭晓原句。想得起来，再继续读解释。 |
+| **学习手账** | 自动记录学过的内容，分别统计今日新词、累计学习与收藏生词。可从历史里重新打开任意一页。 |
+| **可携带的数据** | 导出带版本的 JSON 备份，包含学习历史、生词与示例照片数据；在新浏览器里确认后即可恢复。 |
+| **明确的状态** | 空手账、上传错误、服务缺失、识图取消、加载中与完成态都有对应界面。 |
+| **人人可用的细节** | 原生按钮、文件输入、`dialog` 焦点管理与 Esc 关闭；键盘焦点环、读屏名称、减弱动态与 320 px 起的单列布局。 |
 
-- ✅ **图片上传与分析**
-  - 支持拖拽和点击上传
-  - 自动图片压缩优化
-  - 支持 JPG、PNG、GIF、WebP 格式
-  
-- ✅ **AI 智能识别**
-  - 基于 Moonshot Vision API
-  - 返回 A1-A2 级别简单单词
-  - 提供图片描述、单词解释、例句
+## 摄影手账的设计语言
 
-- ✅ **语音朗读**
-  - TTS 文字转语音
-  - 一键播放标准发音
-  - 实时播放状态显示
+不是把学习塞进仪表盘，而是让照片像贴在纸页上。
 
-- ✅ **学习管理**
-  - 自动保存学习历史
-  - 单词收藏功能
-  - 学习统计（总数、今日学习）
+- **暖纸 `#F3EBDD`、深海军蓝 `#132D40`、相机黄 `#F4C84F`**：三块颜色分工，纸承担阅读，蓝承担专注，黄只给主动作与当前步骤。
+- **中央取景器**：取景框、对焦角标与摄影三分格只出现在照片周围。空状态也像正在等待按下快门。
+- **右侧学习手账**：把三步路径、真实统计、历史入口与生词本放在同一块深蓝笔记里。移动端折成单列，统计仍然一眼可读。
+- **有性格的字体分工**：Fraunces 负责英文目标词与例句，Noto Serif SC 写中文大标题，Manrope 管界面，Caveat 只写一句 `take a closer look.`。所有字体自托管。
+- **克制的动效**：取景角标只收拢一次，状态反馈控制在 150–220 ms；开启“减少动态效果”后停转并保留所有内容。
 
-### 用户体验
+完整 token、组件状态、响应式规则、动效与反模式记录在 [`DESIGN.md`](./DESIGN.md)，产品边界见 [`PRODUCT.md`](./PRODUCT.md)。
 
-- 🎨 **现代化 UI 设计**
-  - 渐变背景和毛玻璃效果
-  - 流畅的动画过渡
-  - 响应式布局
+## 从照片到记住
 
-- 🌓 **主题切换**
-  - 亮色/暗色主题
-  - 自动保存用户偏好
+1. **留影** — 在取景器选择或拖入照片。服务尚未配置时，照片仍会留在取景器里，界面告诉你下一步要配置什么。
+2. **捕捉** — 服务就绪后，AI 选一个最适合画面的入门词；你也可以随时取消这次识别。
+3. **收进手账** — 先听、先回忆、再读解释，把想记住的词收藏。历史与生词本都保存在当前浏览器。
 
-- 📱 **移动端优化**
-  - 触摸手势支持
-  - 底部抽屉式详情面板
-  - 移动端专用导航
+没有 API 密钥也能完整体验第 3 步：点选任一示例胶卷，生成一张明确标注“示例便笺”的真实学习记录。示例不会被伪装成 AI 返回。
 
-- 🔔 **消息提示**
-  - Toast 通知系统
-  - 友好的错误提示
+## 快速开始
 
-- ⚡ **性能优化**
-  - 图片懒加载
-  - 组件按需加载
-  - React.memo 优化
-
----
-
-## 🛠️ 技术栈
-
-### 前端框架
-
-- **React 19.1.0** - UI 框架
-- **Vite 6.3.5** - 构建工具
-
-### AI 服务
-
-- **Moonshot AI (Kimi)** - 视觉识别和分析
-  - 模型：`moonshot-v1-8k-vision-preview`
-- **字节跳动 TTS API** - 文字转语音
-
-### 开发工具
-
-- **ESLint** - 代码检查
-- **CSS Variables** - 设计系统
-- **Custom Hooks** - 逻辑复用
-
-### 核心特性
-
-- 自定义 Hooks 架构
-- Context API 全局状态管理
-- Error Boundary 错误边界
-- LocalStorage 数据持久化
-
----
-
-## 📦 快速开始
-
-### 环境要求
-
-- Node.js >= 16.0.0
-- npm >= 7.0.0 或 pnpm >= 6.0.0
-
-### 安装步骤
-
-1. **克隆项目**
+环境要求：Node.js 20 或更高版本，npm 10 或更高版本。
 
 ```bash
-git clone https://github.com/your-username/visionlex.git
-cd visionlex
-```
-
-2. **安装依赖**
-
-```bash
+git clone https://github.com/WildBlue58/VisionLex.git
+cd VisionLex
 npm install
-# 或
-pnpm install
-```
-
-3. **配置环境变量**
-
-⚠️ **重要：** 必须配置 API 密钥才能正常使用！
-
-在项目根目录创建 `.env` 文件：
-
-```bash
-# 创建 .env 文件
-touch .env
-```
-
-添加以下配置（将示例值替换为真实密钥）：
-
-```env
-# 必需：Moonshot AI (Kimi) API 密钥
-VITE_KIMI_API_KEY=sk-your-actual-moonshot-api-key
-
-# 可选：TTS 音频服务配置（不配置则无语音功能）
-VITE_AUDIO_ACCESS_TOKEN=your_token_here
-VITE_AUDIO_APP_ID=your_app_id_here
-VITE_AUDIO_CLUSTER_ID=your_cluster_id_here
-VITE_AUDIO_VOICE_NAME=zh_female_tianmeixiaoyuan_moon_bigtts
-```
-
-**获取 Moonshot AI API 密钥：**
-
-1. 访问 [Moonshot AI 控制台](https://platform.moonshot.cn/console/api-keys)
-2. 注册/登录账号
-3. 创建新的 API 密钥
-4. 复制密钥并粘贴到 `.env` 文件中
-
-**获取 TTS 音频密钥（可选）：**
-
-1. 访问 [字节跳动语音服务](https://console.volcengine.com/speech/service)
-2. 注册/登录账号
-3. 创建语音服务应用
-4. 获取 Access Token 和相关配置
-
-💡 **提示：** 项目提供了 `.env.example` 作为参考模板
-
-4. **启动开发服务器**
-
-```bash
 npm run dev
 ```
 
-5. **构建生产版本**
+打开终端输出的本地地址，默认预览端口为 **5179**。只体验示例、布局与本地手账不需要任何环境变量。
 
-```bash
-npm run build
-npm run preview
+### 接入识图与语音
+
+在项目根目录创建 `.env.local`，按需填写。Vite 只会把以 `VITE_` 开头的变量注入前端。
+
+```env
+# 识图：Moonshot / Kimi
+VITE_KIMI_API_KEY=sk-your-moonshot-key
+
+# 语音：四项都配置后才会请求发音
+VITE_AUDIO_ACCESS_TOKEN=your-access-token
+VITE_AUDIO_APP_ID=your-app-id
+VITE_AUDIO_CLUSTER_ID=your-cluster-id
+VITE_AUDIO_VOICE_NAME=your-voice-name
 ```
 
----
+修改 `.env.local` 后需要重启开发服务器。Moonshot 密钥可在 [Moonshot 控制台](https://platform.moonshot.cn/console/api-keys) 创建；语音配置来自[火山引擎语音服务](https://console.volcengine.com/speech/service)。
 
-## 📁 项目结构
+### 常用命令
 
-```
-visionlex/
-├── public/                 # 静态资源
-│   └── vite.svg           # Logo
-├── src/
-│   ├── components/        # React 组件
-│   │   ├── ErrorBoundary/  # 错误边界
-│   │   ├── LoadingSpinner/# 加载动画
-│   │   ├── PictureCard/   # 图片卡片
-│   │   ├── WordCollection/# 收藏组件
-│   │   ├── HistoryPanel/   # 历史面板
-│   │   └── Toast/          # 提示组件
-│   ├── hooks/             # 自定义 Hooks
-│   │   ├── useImageUpload.js
-│   │   ├── useAIAnalysis.js
-│   │   ├── useAudio.js
-│   │   └── useLocalStorage.js
-│   ├── lib/                # 工具库
-│   │   ├── api.js          # API 封装
-│   │   ├── audio.js        # 音频工具
-│   │   ├── storage.js      # 存储工具
-│   │   └── utils.js        # 通用工具
-│   ├── styles/             # 样式系统
-│   │   ├── variables.css   # CSS 变量
-│   │   ├── reset.css       # 样式重置
-│   │   └── animations.css  # 动画
-│   ├── contexts/           # Context API
-│   │   └── AppContext.jsx  # 应用上下文
-│   ├── constants/          # 常量定义
-│   │   └── index.js
-│   ├── App.jsx             # 主应用组件
-│   ├── App.css             # 应用样式
-│   ├── main.jsx            # 入口文件
-│   └── index.css           # 全局样式
-├── .env.example            # 环境变量示例
-├── vite.config.js          # Vite 配置
-├── package.json            # 项目配置
-└── README.md               # 项目文档
+| 命令 | 作用 |
+| --- | --- |
+| `npm run dev` | 启动 Vite 开发服务器，端口 5179，并代理 `/tts` 到火山引擎语音服务 |
+| `npm run typecheck` | 用 `tsc --noEmit` 检查全部 TypeScript / TSX 源码 |
+| `npm run build` | 先执行类型检查，再把生产资源输出到 `dist/` |
+| `npm run preview` | 在 5179 端口本地预览生产构建 |
+
+## 架构一览
+
+```text
+照片 / 示例胶卷
+       │
+       ├─ useImageUpload ── 验证、压缩、预览
+       │        └─ useAIAnalysis ── Moonshot Vision ── 单词、例句、解释
+       │                 └─ useAudio ── /tts 代理 ── 例句播放
+       │
+       └─ JournalRecord ── localStorage（通过 useSyncExternalStore 实时同步）
+                              ├─ 学习手账与统计
+                              ├─ 生词本
+                              └─ JSON 导出 / 恢复
 ```
 
----
+- **界面**：React 19 函数组件、原生 `<dialog>`、原生 `<input type="file">`，没有为视觉引入 UI 框架。
+- **语言**：应用源码全部是 TypeScript / TSX；`npm run build` 把严格类型检查作为前置步骤。
+- **状态**：`useLocalStorage` 用外部存储快照让首页统计、历史弹窗、生词本共享同一份响应式状态。
+- **纯规则**：`src/lib/journal.ts` 管理学习步骤与统计，`src/lib/backup.ts` 校验备份，组件负责呈现。
+- **样式**：语义 CSS 变量集中在 `src/styles/variables.css`，@font-face 与全局表面在 `src/index.css`。
 
-## 🎯 使用指南
-
-### 基本流程
-
-1. **上传图片**
-   - 点击图片区域或拖拽图片文件
-   - 支持 JPG、PNG、GIF、WebP 格式
-
-2. **等待分析**
-   - AI 自动分析图片内容
-   - 显示加载动画和进度提示
-
-3. **查看结果**
-   - 查看识别的单词和例句
-   - 点击播放按钮听取发音
-
-4. **查看详情**
-   - 点击 "Talk about it" 展开详情
-   - 查看图片描述和详细解释
-
-5. **管理学习**
-   - 点击收藏按钮保存单词
-   - 在历史面板查看学习记录
-
----
-
-## 🔧 开发指南
-
-### 代码规范
-
-- 使用函数式组件和 Hooks
-- 组件独立文件夹（jsx + css）
-- 自定义 Hooks 提取业务逻辑
-- 统一的错误处理机制
-
-### 设计系统
-
-项目使用 CSS Variables 构建设计系统：
-
-- 颜色系统：主色、辅助色、语义化颜色
-- 间距系统：xs、sm、md、lg、xl、2xl、3xl
-- 字体系统：字号、字重、行高
-- 圆角系统：sm、md、lg、xl、full
-- 阴影系统：sm、md、lg、xl、2xl
-
-### 自定义 Hooks
-
-- `useImageUpload` - 图片上传和验证
-- `useAIAnalysis` - AI 分析处理
-- `useAudio` - 音频生成和播放
-- `useLocalStorage` - 本地存储管理
-- `useLearningHistory` - 学习历史管理
-- `useWordCollection` - 单词收藏管理
-
----
-
-## 🚀 部署
-
-### Vercel 部署
-
-1. 连接 GitHub 仓库
-2. 配置环境变量
-3. 自动部署
-
-### Netlify 部署
-
-1. 连接 GitHub 仓库
-2. Build 命令：`npm run build`
-3. Publish 目录：`dist`
-4. 配置环境变量
-
-### Docker 部署
-
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-RUN npm run build
-EXPOSE 4173
-CMD ["npm", "run", "preview"]
+```text
+src/
+├─ components/        Words, photos, ledger, dialogs and authored SVG icons
+│  ├─ PictureCard/    取景器与上传状态
+│  ├─ WordNote/       单词便笺、主动回忆、解释展开
+│  ├─ HistoryPanel/   学习手账、备份导出恢复
+│  ├─ WordCollection/ 收藏按钮、生词本弹窗
+│  └─ Icons/          统一线性图标
+├─ data/              内置示例便笺
+├─ hooks/             上传、AI、语音、存储与原生对话框
+├─ lib/               统计、备份、校验与 API 适配
+├─ styles/            色彩、字体、重置与布局 token
+├─ types.ts           学习记录、便笺与提示类型
+├─ App.tsx            页面编排与状态推进
+└─ main.tsx           应用入口
 ```
 
----
+## 数据与隐私
 
-## 📝 更新日志
+- 学习历史与收藏分别保存在 `visionlex_learning_history`、`visionlex_word_collection`，不上传到自有服务器。浏览器本地存储空间有限，上传大图过多可能触发配额限制。
+- 配置识图后，所选图片会直接发给 Moonshot API；配置语音后，例句文本会经 `/tts` 发给语音服务。没有配置时，内置示例完全留在本地。
+- **导出备份**生成 `visionlex-journal-日期.json`，其中含历史、收藏与图片数据，请把它当作私人文件保管。**恢复备份**只接受本应用导出的版本 1 JSON；会先让你确认替换范围，非法文件不会改动现有数据。
 
-### v1.0.0 (2024)
+## GitHub 同类项目调研
 
-- ✨ 初始版本发布
-- ✅ 图片上传和分析功能
-- ✅ AI 单词识别
-- ✅ 语音朗读功能
-- ✅ 学习历史记录
-- ✅ 单词收藏功能
-- ✅ 响应式设计
-- ✅ 错误处理系统
+这轮改版阅读了 Earthworm、Word Atlas、WordPecker App、Read Frog、Echo Loop、Memex 与 Immich 的公开 README 和产品呈现，并把两个回报最高的模式直接做进了界面。
 
----
+- 从 **Earthworm + Word Atlas** 的主动回忆得到启发，例句可以一键遮住，先回忆再揭晓。
+- 从 **Word Atlas + Memex** 的本地数据可携带性得到启发，手账和生词本现在可以导出、校验并恢复。
+- **Read Frog + WordPecker** 验证了语境优先和渐进披露，和现有的“照片为核心、解释按需展开”一致。
+- 没有照搬它们的品牌、插画、题库、账号体系或收费功能。完整来源、观察与未采纳理由见 [`docs/GITHUB_RESEARCH.md`](./docs/GITHUB_RESEARCH.md)。
 
-## 🤝 贡献指南
+## 已知限制
 
-欢迎贡献代码！请遵循以下步骤：
+- AI 识图依赖 Moonshot 的外部服务与用户自备密钥；密钥在客户端注入，只适合个人使用或可信环境。公开多用户部署应把密钥与调用迁到自己的服务端代理。
+- 语音播放需要同时配置四项语音变量，并且只在 Vite 开发服务器上自带 `/tts` 代理。部署到其他平台时，需要为 `/tts` 配置等价反向代理，否则仍可使用识图与全部文字功能。
+- 没有账号、跨设备同步、间隔复习算法或原生应用。记录与备份以当前浏览器和设备为边界。
+- 四张示例图片用于演示学习方法，不等同于在线模型对用户新照片的识别结果。
 
-1. Fork 本项目
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启 Pull Request
+## 致谢
 
----
-
-## 📄 许可证
-
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
-
----
-
-## 🙏 致谢
-
-- [Moonshot AI](https://platform.moonshot.cn/) - 提供强大的视觉识别 API
-- [React](https://react.dev/) - 优秀的 UI 框架
-- [Vite](https://vitejs.dev/) - 快速的构建工具
-
----
-
-## 📮 联系方式
-
-- 项目地址：[GitHub](https://github.com/your-username/visionlex)
-- 问题反馈：[Issues](https://github.com/your-username/visionlex/issues)
-
----
+- [Moonshot AI](https://platform.moonshot.cn/) 的视觉模型与 [火山引擎](https://console.volcengine.com/speech/service) 的语音能力。
+- [Fraunces](https://fonts.google.com/specimen/Fraunces)、[Manrope](https://fonts.google.com/specimen/Manrope)、[Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC) 与 [Caveat](https://fonts.google.com/specimen/Caveat) 字体。
+- 示例照片来自 [Unsplash](https://unsplash.com/)，每张原始图片地址记录在 [`src/data/sampleJournal.ts`](./src/data/sampleJournal.ts)。
 
 <div align="center">
 
-**Made with ❤️ by WildBlue58**
-
-⭐ 如果这个项目对你有帮助，请给个 Star！
+**拍下眼前，记住一个词。**
 
 </div>
